@@ -1,0 +1,1558 @@
+* {
+    box-sizing:border-box
+}
+/*Feito por Murilo e Vitor*/
+
+/*armazena as cores principais do site para reutilizá-las em diferentes elementos, 
+mantendo a identidade visual definida */
+:root {
+    --ink:#211815;
+    --ink2:#2b211b;
+    --brown:#68432f;
+    --gold:#c18a55;
+    --gold2:#d8b78d;
+    --cream:#eee8dc;
+    --paper:#DDC9A5;
+    --muted:#8a7867;
+    --line:#d8cbb9;
+    --white:#fffaf2
+}
+html {
+    scroll-behavior:smooth
+}
+/*remove a margem padrão do navegador, define a cor de fundo e a cor dos textos,
+escolhe a fonte principal e adiciona um padrão de linhas ao fundo. */
+body {
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"DM Sans",sans-serif;
+    background-image:repeating-linear-gradient(90deg,transparent 0,transparent 179px,#5b46330b 180px)
+}
+a {
+    color:inherit;
+    text-decoration:none
+}
+.wrap {
+    width:min(1180px,calc(100% - 64px));
+    margin-inline:auto
+}
+/* estiliza o cabeçalho do site, organizando a logo e os links do menu em uma única linha.
+Também mantém a barra fixa durante a rolagem da página e adiciona borda e sombra para dar destaque. */
+.topbar {
+    height:64px;
+    background:#1b1411;
+    color:#f8f0e5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 22px;
+    position:sticky;
+    top:10px;
+    z-index:30;
+    border:1px solid #4a3528;
+    margin:10px auto 0;
+    width:min(1180px,calc(100% - 64px));
+    box-shadow:0 7px 25px #1b110d12
+}
+.brand {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    min-width:210px
+}
+.brand-mark {
+    width:36px;
+    height:36px;
+    border:1px solid var(--gold2);
+    color:var(--gold2);
+    display:grid;
+    place-items:center;
+    font:800 17px "Barlow Condensed",sans-serif;
+    letter-spacing:.08em
+}
+.brand-word {
+    display:flex;
+    flex-direction:column;
+    font:800 17px/.88 "Barlow Condensed",sans-serif;
+    letter-spacing:.08em
+}
+.brand-word b {
+    color:#e2c49c
+}
+}
+/*estiliza o pequeno subtítulo abaixo do nome,
+ajustando tamanho, espaçamento entre letras e cor. */
+.brand-word small {
+    font:600 7px/1.5 "DM Sans",sans-serif;
+    letter-spacing:.14em;
+    color:#b9a48e;
+    margin-top:4px
+}
+.nav {
+    display:flex;
+    align-items:center;
+    gap:23px;
+    font-size:9px;
+    letter-spacing:.12em;
+    font-weight:800
+}
+.nav a {
+    opacity:.82;
+    transition:.2s
+}
+.nav a:hover,.nav a.active {
+    color:var(--gold2);
+    opacity:1
+}
+.nav-cta {
+    background:#b77c4e;
+    color:#fff!important;
+    padding:12px 18px;
+    opacity:1!important
+}
+.nav-cta span,.button span {
+    margin-left:9px
+}
+.eyebrow {
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.16em;
+    color:#9b6a42;
+    margin:0 0 12px
+}
+/*Estilização dos botões */
+.button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:13px 18px;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.1em;
+    border:0;
+    cursor:pointer;
+    transition:.2s
+}
+.button:hover {
+    transform:translateY(-2px);
+    filter:brightness(1.1)
+}
+.gold {
+    background:#a96e43;
+    color:#fff
+}
+.dark-button {
+    background:#211815;
+    color:#f7ead8
+}
+.hero {
+    min-height:270px;
+    background:#211815;
+    color:#fff;
+    margin-top:22px;
+    overflow:hidden;
+    border-radius:9px;
+    display:flex
+}
+/* Organização do conteúdo da seção principal */
+.hero-copy {
+    padding:38px 42px 26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    width:100%
+}
+.hero h1,.services-banner h1,.contact-hero h1 {
+    font:800 clamp(42px,4.1vw,60px)/.86 "Barlow Condensed",sans-serif;
+    letter-spacing:-.015em;
+    margin:0 0 15px;
+    color:#f7f0e6
+}
+.hero-description {
+    font-size:11px;
+    line-height:1.7;
+    color:#cbbcae;
+    max-width:390px;
+    margin:0 0 18px
+}
+.hero .eyebrow {
+    color:#d5b58b
+}
+.hero .button {
+    padding:11px 16px;
+    font-size:8px
+}
+.hero-micro {
+    font-size:7px;
+    letter-spacing:.15em;
+    color:#a9947e;
+    margin:20px 0 0
+}
+.content-section {
+    padding:42px 0 22px
+}
+/*Organização do título e dos elementos ao seu redor */
+.section-title {
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    gap:25px;
+    margin:0 0 20px
+}
+.section-title h2,.gallery-heading h2 {
+    font:800 36px/.92 "Barlow Condensed",sans-serif;
+    letter-spacing:.01em;
+    margin:0;
+    color:#211815
+}
+.section-subtitle {
+    font-size:10px;
+    color:#76685b;
+    margin:8px 0 0
+}
+.section-title>p {
+    font-size:11px;
+    line-height:1.7;
+    color:#78695c;
+    max-width:310px;
+    margin:0
+}
+/*Link de texto com destaque inferior */
+.text-link {
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:.12em;
+    display:inline-flex;
+    gap:14px;
+    border-bottom:1px solid #9b704e;
+    padding:8px 0;
+    color:#573b2a
+}
+.cards {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px
+}
+.card {
+    background:#211815;
+    color:#fff;
+    box-shadow:0 6px 18px #24170e18;
+    min-width:0;
+    border-radius:7px;
+    overflow:hidden
+}
+.card img {
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    display:block
+}
+.card-body {
+    padding:12px 14px 14px
+}
+/*Etiqueta de destaque */
+.tag {
+    display:inline-block;
+    background:#63422e;
+    color:#e7c69d;
+    padding:5px 7px;
+    font-size:7px;
+    letter-spacing:.12em;
+    font-weight:800;
+    margin-bottom:8px
+}
+.card h3 {
+    font:700 21px/1 "Barlow Condensed",sans-serif;
+    margin:0 0 7px;
+    letter-spacing:.035em;
+    color:#fff7ec
+}
+.card p {
+    font-size:9px;
+    line-height:1.55;
+    color:#c4b6a8;
+    margin:0 0 12px;
+    min-height:30px
+}
+.price {
+    border-top:1px solid #514036;
+    padding-top:9px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between
+}
+.price b {
+    font:700 22px "Barlow Condensed";
+    color:#e0b984
+}
+/*Texto complementar do preço */
+.price span {
+    font-size:7px;
+    letter-spacing:.1em;
+    color:#c0ad9a
+}
+/*Faixa de apresentação da história */
+.story-band {
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    background:#e1d3bd;
+    margin:10px auto 30px;
+    min-height:260px;
+    padding:14px;
+    gap:26px;
+    align-items:center;
+    border-radius:8px
+}
+.story-photo {
+    height:230px;
+    overflow:hidden;
+    border-radius:5px
+}
+.story-photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+.story-copy {
+    padding:18px 24px 18px 0
+}
+/*Títulos das seções de história e sobre */
+.story-copy h2,.about-copy-title h2,.about-bottom h2 {
+    font:800 43px/.86 "Barlow Condensed";
+    margin:0 0 15px;
+    color:#211815
+}
+.story-copy p:not(.eyebrow),.about-copy-text p,.about-bottom p:not(.eyebrow) {
+    font-size:10px;
+    line-height:1.75;
+    color:#655448
+}
+/*Seção que apresenta os motivos para escolher a barbearia */
+.why {
+    background:#211815;
+    color:#fff;
+    padding:30px 28px;
+    margin-top:24px;
+    margin-bottom:30px;
+    display:grid;
+    grid-template-columns:1.6fr repeat(3,1fr);
+    gap:22px;
+    align-items:center;
+    border-radius:8px
+}
+.why .eyebrow {
+    color:#c69b6d
+}
+.why-intro h2 {
+    font:800 36px/.88 "Barlow Condensed";
+    margin:0;
+    color:#fff4e7
+}
+.perk {
+    border-left:1px solid #604a3a;
+    padding-left:18px;
+    min-height:86px
+}
+.perk strong {
+    font:800 30px "Barlow Condensed";
+    color:#d3a878
+}
+.perk h3 {
+    font:700 15px "Barlow Condensed";
+    margin:4px 0 6px;
+    letter-spacing:.08em
+}
+.perk p {
+    font-size:8px;
+    line-height:1.6;
+    color:#c5b4a4;
+    margin:0
+}
+/*Seção de agendamento */
+.booking {
+    display:grid;
+    grid-template-columns:1fr;
+    background:#704936;
+    color:#fff;
+    margin-top:10px;
+    margin-bottom:18px;
+    min-height:175px;
+    overflow:hidden;
+    border-radius:8px
+}
+.booking>div {
+    padding:26px 30px;
+    align-self:center
+}
+.booking .eyebrow {
+    color:#e4c49c
+}
+.booking h2 {
+    font:800 39px/.88 "Barlow Condensed";
+    margin:0 0 12px
+}
+.booking p:not(.eyebrow) {
+    font-size:10px;
+    color:#eadbca;
+    margin:0 0 14px
+}
+.booking img {
+    display:none
+}
+/*Rodapé da página */
+.footer {
+    min-height:64px;
+    background:#1b1411;
+    color:#cbbba9;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 18px;
+    margin:0 auto 16px;
+    gap:14px;
+    border-radius:4px
+}
+.footer .brand {
+    min-width:160px
+}
+.footer .brand-mark {
+    width:29px;
+    height:29px;
+    font-size:14px
+}
+.footer .brand-word {
+    font-size:14px
+}
+.footer .brand-word small {
+    font-size:6px
+}
+.footer p {
+    font-size:7px;
+    letter-spacing:.08em;
+    margin:0
+}
+.footer-contact {
+    color:#d5b98a
+}
+/*Banner de apresentação dos serviços */
+.services-banner {
+    background:linear-gradient(90deg,#21181566,#211815aa),url("assets/galeria-banner.webp") center/cover no-repeat;
+    color:#fff;
+    min-height:190px;
+    margin-top:20px;
+    padding:35px 7%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    border-radius:7px
+}
+.services-banner .eyebrow {
+    color:#d6b58b
+}
+.services-banner h1 {
+    font-size:52px;
+    margin-bottom:8px;
+    position:relative;
+    z-index:1;
+    max-width:500px
+}
+.services-banner p:not(.eyebrow) {
+    font-size:10px;
+    color:#f0e1d1;
+    max-width:390px;
+    margin:0
+}
+.service-page {
+    padding-top:24px
+}
+.service-page .cards {
+    background:#6c4936;
+    padding:18px;
+    border-radius:7px;
+    gap:14px
+}
+.service-page .card img {
+    height:132px
+}
+.service-note {
+    font-size:9px;
+    color:#75675a;
+    margin:12px 0 0
+}
+.gallery-section {
+    background:#6c4936;
+    padding:18px 22px 22px;
+    margin:24px auto 30px;
+    border-radius:7px
+}
+/*Cabeçalho da galeria de imagens */
+.gallery-heading {
+    text-align:center;
+    margin:0 auto 18px;
+    background:#e9dfcf;
+    width:max-content;
+    max-width:100%;
+    padding:9px 45px;
+    border-radius:4px
+}
+.gallery-heading .eyebrow {
+    display:none
+}
+.gallery-heading h2 {
+    font-size:26px;
+    color:#fff;
+    text-shadow:0 1px 4px #5b3b2b
+}
+.gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px
+}
+.gallery-photo {
+    padding:0;
+    border:0;
+    background:none;
+    cursor:default;
+    overflow:hidden;
+    border-radius:4px;
+    height:125px
+}
+/*Imagens da galeria */
+.gallery-photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .3s
+}
+.gallery-photo:hover img {
+    transform:scale(1.04)
+}
+.about-hero {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:#e1d3bd;
+    margin-top:22px;
+    padding:14px;
+    gap:25px;
+    align-items:center;
+    border-radius:7px
+}
+.about-image {
+    height:230px;
+    overflow:hidden;
+    border-radius:4px
+}
+.about-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+.about-lead {
+    padding:18px 20px 18px 0
+}
+.about-lead h1 {
+    font:800 42px/.9 "Barlow Condensed";
+    margin:0 0 14px
+}
+.about-lead>p:not(.eyebrow) {
+    font-size:10px;
+    line-height:1.75;
+    color:#655448
+}
+/*Área de conteúdo da seção sobre */
+.about-copy {
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    background:#211815;
+    color:#fff;
+    margin-top:20px;
+    padding:24px 28px;
+    gap:28px;
+    border-radius:7px
+}
+.about-copy-title h2 {
+    color:#bd765f;
+    font-size:36px
+}
+.about-copy-text p {
+    color:#d0c1b2
+}
+.about-copy-text .signature {
+    color:#d6b58b;
+    font-weight:700
+}
+.about-copy-text .button {
+    margin-top:6px
+}
+/*Seção inferior da página sobre */
+.about-bottom {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:#e1d3bd;
+    margin-top:22px;
+    margin-bottom:28px;
+    padding:14px;
+    gap:24px;
+    align-items:center
+}
+.about-bottom img {
+    width:100%;
+    height:220px;
+    object-fit:cover
+}
+.about-bottom>div {
+    padding:15px
+}
+/*Banner principal da página de contato */
+.contact-hero {
+    background:#704936;
+    color:#fff;
+    margin-top:22px;
+    padding:30px 36px;
+    min-height:180px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-radius:7px
+}
+.contact-hero .eyebrow {
+    color:#e5c59d
+}
+.contact-hero h1 {
+    font-size:48px;
+    margin-bottom:10px
+}
+.contact-hero>p:last-child {
+    font-size:10px;
+    color:#eadbca;
+    margin:0
+}
+/*Organização dos elementos das redes sociais */
+.social-stack {
+    padding:20px 0;
+    display:grid;
+    gap:18px;
+    max-width:1000px
+}
+.social-card {
+    display:grid;
+    grid-template-columns:220px 1fr;
+    background:#211815;
+    color:#fff;
+    overflow:hidden;
+    border-radius:7px;
+    min-height:190px
+}
+/*Ícone das redes sociais */
+.social-icon {
+    display:grid;
+    place-items:center;
+    margin:18px;
+    background:#1dbb67;
+    border-radius:14px;
+    color:#fff;
+    font-size:95px
+}
+/*Cor do ícone do Instagram */
+.social-icon.instagram {
+    background:radial-gradient(circle at 30% 105%,#feda75 0,#fa7e1e 30%,#d62976 60%,#962fbf 80%,#4f5bd5 100%)
+}
+.social-copy {
+    background:#704936;
+    padding:20px 26px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center
+}
+.social-copy h2 {
+    font:800 36px/.9 "Barlow Condensed";
+    margin:0 0 8px;
+    color:#fff2df
+}
+/*Parágrafos da descrição das redes sociais */
+.social-copy p:not(.eyebrow) {
+    font-size:10px;
+    line-height:1.6;
+    color:#f0dfce;
+    max-width:580px;
+    margin:0 0 12px
+}
+.social-copy .eyebrow {
+    color:#e7c69d;
+    margin-bottom:5px
+}
+/*Área que organiza o formulário de contato */
+.contact-form-wrap {
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:25px;
+    margin:12px auto 30px;
+    background:#211815;
+    padding:24px;
+    border-radius:7px;
+    color:#fff
+}
+.contact-form-intro h2 {
+    font:800 38px/.9 "Barlow Condensed";
+    margin:0 0 12px
+}
+.contact-form-intro>p:not(.eyebrow) {
+    font-size:10px;
+    line-height:1.7;
+    color:#cbbcae
+}
+.contact-or {
+    font:700 11px "Barlow Condensed";
+    margin:14px 0 7px;
+    color:#d5b58b
+}
+.mini-social {
+    display:flex;
+    gap:10px
+}
+.mini-social a {
+    width:30px;
+    height:30px;
+    display:grid;
+    place-items:center;
+    background:#a96e43;
+    border-radius:50%;
+    font-size:17px
+}
+.contact-form {
+    display:flex;
+    flex-direction:column;
+    gap:7px
+}
+.contact-form label {
+    font-size:10px;
+    font-weight:700;
+    margin-top:5px
+}
+/*Campos de preenchimento do formulário de contato */
+.contact-form input,.contact-form select,.contact-form textarea {
+    width:100%;
+    background:#2b211b;
+    border:1px solid #a77b55;
+    color:#fff;
+    padding:10px;
+    font:10px "DM Sans",sans-serif;
+    border-radius:2px
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus {
+    outline:2px solid #d5b58b
+}
+.contact-form .button {
+    align-self:flex-start;
+    margin-top:8px
+}
+.form-note,.form-status {
+    font-size:9px;
+    color:#cbbcae;
+    margin:0
+}
+[hidden] {
+    display:none!important
+}
+/*Configurações para telas menores, como celulares */
+@media(max-width:760px) {
+    .wrap {
+        width:calc(100% - 28px)
+    }
+    .topbar {
+        width:calc(100% - 28px);
+        height:58px;
+        padding:0 12px;
+        top:5px
+    }
+    .brand {
+        min-width:0
+    }
+    .brand-mark {
+        width:32px;
+        height:32px
+    }
+    .brand-word {
+        font-size:15px
+    }
+    /*Menu de navegação */
+    .nav {
+        display:flex;
+        position:static;
+        background:#1b1411;
+        padding:12px;
+        flex-direction:column;
+        align-items:stretch;
+        gap:10px;
+        border:1px solid #4a3528;
+        width:100%;
+        margin-top:8px
+    }
+    .nav a {
+        padding:5px
+    }
+    .topbar {
+        height:auto;
+        min-height:58px;
+        flex-wrap:wrap;
+        padding:10px 12px
+    }
+    .hero {
+        margin-top:14px;
+        min-height:250px
+    }
+    .hero-copy {
+        padding:28px 22px
+    }
+    .hero h1 {
+        font-size:47px
+    }
+    .content-section {
+        padding:30px 0 14px
+    }
+    .section-title {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:10px
+    }
+    .section-title h2 {
+        font-size:32px
+    }
+    .cards {
+        grid-template-columns:1fr;
+        gap:12px
+    }
+    .card {
+        display:grid;
+        grid-template-columns:42% 1fr
+    }
+    .card img {
+        height:100%;
+        min-height:155px
+    }
+    .card-body {
+        padding:11px
+    }
+    .card h3 {
+        font-size:18px
+    }
+    .card p {
+        font-size:8px;
+        min-height:0
+    }
+    /*Ajustes da seção de história */
+    .story-band {
+        grid-template-columns:1fr;
+        gap:12px;
+        padding:12px;
+        margin-bottom:20px
+    }
+    .story-photo {
+        height:190px
+    }
+    .story-copy {
+        padding:8px 8px 14px
+    }
+    .story-copy h2 {
+        font-size:38px
+    }
+    .why {
+        grid-template-columns:1fr 1fr;
+        padding:22px 18px;
+        gap:18px
+    }
+    .why-intro {
+        grid-column:1/-1
+    }
+    .perk {
+        padding-left:12px
+    }
+    .booking {
+        min-height:0
+    }
+    .booking>div {
+        padding:25px 20px
+    }
+    .booking h2 {
+        font-size:37px
+    }
+    /*Ajustes do rodapé */
+    .footer {
+        flex-wrap:wrap;
+        justify-content:space-between;
+        padding:12px
+    }
+    .footer-contact {
+        width:100%
+    }
+    .services-banner {
+        min-height:170px;
+        padding:24px
+    }
+    .services-banner h1 {
+        font-size:43px
+    }
+    .service-page .cards {
+        grid-template-columns:1fr;
+        padding:10px
+    }
+    .service-page .card {
+        display:grid
+    }
+    .service-page .card img {
+        height:100%;
+        min-height:145px
+    }
+    .gallery-section {
+        padding:12px
+    }
+    /*Organização da grade da galeria*/
+    .gallery-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:8px
+    }
+    .gallery-photo {
+        height:105px
+    }
+    /*Ajustes das seções da página */
+    .about-hero,.about-copy,.about-bottom {
+        grid-template-columns:1fr;
+        padding:12px;
+        gap:12px
+    }
+    .about-image {
+        height:190px
+    }
+    .about-lead {
+        padding:8px
+    }
+    .about-lead h1 {
+        font-size:37px
+    }
+    .about-copy {
+        padding:20px
+    }
+    .about-bottom img {
+        height:180px
+    }
+    .contact-hero {
+        padding:24px 20px;
+        min-height:160px
+    }
+    .contact-hero h1 {
+        font-size:42px
+    }
+    .social-card {
+        grid-template-columns:100px 1fr;
+        min-height:150px
+    }
+    .social-icon {
+        margin:12px;
+        font-size:48px;
+        border-radius:10px
+    }
+    .social-copy {
+        padding:14px
+    }
+    .social-copy h2 {
+        font-size:27px
+    }
+    .social-copy p:not(.eyebrow) {
+        font-size:9px
+    }
+    .contact-form-wrap {
+        grid-template-columns:1fr;
+        padding:18px
+    }
+}
+.about-copy {
+    grid-template-columns:1fr 1fr;
+    align-items:stretch;
+    min-height:260px
+}
+/*Área do título e texto da seção sobre */
+.about-copy-title {
+    padding:12px 8px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center
+}
+.about-copy-title h2 {
+    max-width:400px
+}
+.about-copy-title .about-panel-copy {
+    font-size:10px;
+    line-height:1.7;
+    color:#d0c1b2;
+    max-width:470px;
+    margin:8px 0
+}
+.about-copy-photo {
+    min-height:230px;
+    overflow:hidden
+}
+.about-copy-photo img {
+    width:100%;
+    height:100%;
+    min-height:230px;
+    object-fit:cover;
+    display:block
+}
+@media(max-width:760px) {
+    .about-copy {
+        grid-template-columns:1fr
+    }
+    .about-copy-photo {
+        min-height:180px
+    }
+    .about-copy-photo img {
+        min-height:180px
+    }
+}
+/*AJUSTES — TEXAS BARBER */
+:root {
+    --texas-red:#96382f;
+    --texas-red-dark:#762820;
+}
+/*Hero inicial com fotografia ao lado do título */
+.hero {
+    display:grid;
+    grid-template-columns:1.08fr .92fr;
+    align-items:stretch;
+    min-height:300px;
+    background:#211815;
+}
+.hero-copy {
+    width:auto;
+    padding:38px 34px 28px 42px;
+    position:relative;
+    z-index:1;
+}
+.hero-image {
+    min-height:300px;
+    overflow:hidden;
+    position:relative;
+}
+.hero-image:before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,#211815 0%,#21181524 28%,transparent 70%);
+    z-index:1;
+    pointer-events:none;
+}
+.hero-image img {
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:300px;
+    object-fit:cover;
+    object-position:center 42%;
+}
+/*Vermelho Texas nos selos e estados ativos */
+.tag {
+    background:var(--texas-red);
+    color:#fff4e9;
+}
+.nav a:hover,.nav a.active {
+    color:#d95c4e;
+}
+.nav a.active {
+    position:relative;
+}
+.nav a.active:not(.nav-cta):after {
+    content:"";
+    height:2px;
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-8px;
+    background:var(--texas-red);
+}
+.nav-cta {
+    background:var(--texas-red);
+}
+.nav-cta:hover {
+    background:var(--texas-red-dark);
+    color:#fff!important;
+}
+/*Botão de serviços com contraste e área de clique maior */
+.home-services .section-title {
+    align-items:center;
+}
+.home-services .section-title .text-link {
+    background:var(--texas-red);
+    color:#fff7ee;
+    border:1px solid var(--texas-red);
+    border-radius:3px;
+    padding:12px 16px;
+    white-space:nowrap;
+    margin-bottom:2px;
+    transition:background .2s,transform .2s;
+}
+.home-services .section-title .text-link:hover {
+    background:var(--texas-red-dark);
+    transform:translateY(-2px);
+}
+/*Exibir as fotografias inteiras, sem cortar rostos ou detalhes */
+.card img {
+    height:170px;
+    object-fit:contain;
+    object-position:center;
+    background:#17110e;
+}
+.service-page .card img {
+    height:160px;
+    object-fit:contain;
+    background:#17110e;
+}
+.gallery-photo {
+    height:auto;
+    aspect-ratio:4 / 3;
+    background:#211815;
+}
+.gallery-photo img {
+    object-fit:contain;
+    object-position:center;
+    background:#211815;
+}
+.story-photo img,.about-image img,.about-copy-photo img {
+    object-fit:cover;
+    object-position:center;
+}
+/* Selo e detalhes de destaque no vermelho Texas */
+.service-page .tag, .home-cards .tag {
+    background:var(--texas-red);
+    color:#fff4e9;
+}
+/*Responsividade */
+@media(max-width:760px) {
+    .hero {
+        grid-template-columns:1fr;
+        min-height:0;
+    }
+    .hero-copy {
+        padding:28px 22px 22px;
+    }
+    .hero-image {
+        min-height:190px;
+        max-height:220px;
+    }
+    .hero-image img {
+        min-height:190px;
+        max-height:220px;
+        object-position:center 38%;
+    }
+    .hero-image:before {
+        background:linear-gradient(180deg,#211815 0%,#21181510 45%,transparent 100%);
+    }
+    .home-services .section-title {
+        align-items:flex-start;
+    }
+    .home-services .section-title .text-link {
+        margin-top:2px;
+        align-self:flex-start;
+    }
+    .card img,.service-page .card img {
+        height:100%;
+        min-height:155px;
+        object-fit:contain;
+    }
+    .gallery-photo {
+        aspect-ratio:4 / 3;
+        height:auto;
+    }
+}
+/*REFINO DOS CARDS DE SERVIÇOS E BOTÃO AGENDAR */
+.service-page .cards {
+    background:transparent;
+    padding:0;
+    gap:16px;
+}
+.service-page .card {
+    border:0!important;
+    outline:0!important;
+    box-shadow:0 5px 16px #24170e18;
+    border-radius:7px;
+    overflow:hidden;
+}
+.service-page .card img {
+    display:block;
+    width:100%;
+    height:160px;
+    margin:0;
+    padding:0;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    border-radius:0;
+    background:transparent;
+    object-fit:cover;
+    object-position:center;
+}
+/*Vermelho Texas aplicado diretamente ao botão do cabeçalho */
+header.topbar .nav a.nav-cta, header.topbar .nav a.nav-cta:link, header.topbar .nav a.nav-cta:visited {
+    background:#96382f!important;
+    color:#fff7ee!important;
+    border:1px solid #96382f!important;
+    border-radius:3px;
+}
+header.topbar .nav a.nav-cta:hover, header.topbar .nav a.nav-cta:focus-visible {
+    background:#762820!important;
+    border-color:#762820!important;
+    color:#fff!important;
+}
+@media(max-width:760px) {
+    .service-page .cards {
+        padding:0;
+        gap:13px;
+    }
+    .service-page .card img {
+        height:155px;
+        object-fit:cover;
+    }
+}
+/*AJUSTE DAS FOTOS — SERVIÇOS E GALERIA */
+.service-page .card img {
+    width:100%;
+    height:190px!important;
+    min-height:0!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:#17110e!important;
+}
+@media(max-width:760px) {
+    .service-page .card img {
+        height:190px!important;
+        min-height:0!important;
+        object-fit:contain!important;
+    }
+}
+/*Na galeria, mostrar cada fotografia completa e preservar sua proporção original. */
+.gallery-grid {
+    align-items:start;
+}
+.gallery-photo {
+    display:block;
+    width:100%;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    overflow:visible!important;
+    background:transparent!important;
+}
+.gallery-photo img {
+    display:block;
+    width:100%;
+    height:auto!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    transform:none!important;
+    background:transparent!important;
+}
+.gallery-photo:hover img {
+    transform:none!important;
+}
+/*O botão superior AGENDAR volta ao bege original do protótipo. */
+header.topbar .nav a.nav-cta, header.topbar .nav a.nav-cta:link, header.topbar .nav a.nav-cta:visited {
+    background:#b77c4e!important;
+    border-color:#b77c4e!important;
+    color:#fff!important;
+}
+header.topbar .nav a.nav-cta:hover, header.topbar .nav a.nav-cta:focus-visible {
+    background:#9f673f!important;
+    border-color:#9f673f!important;
+    color:#fff!important;
+}
+/*FOTOS SEM RECORTE */
+.hero {
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    align-items:stretch!important;
+    min-height:300px!important;
+}
+.hero-copy {
+    min-width:0
+}
+.hero-image {
+    display:block!important;
+    min-width:0;
+    min-height:300px;
+    height:100%;
+    overflow:hidden;
+    background:#211815;
+}
+.hero-image img {
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:300px;
+    object-fit:cover;
+    object-position:center 45%;
+}
+/*Cards de serviços: a foto inteira aparece, sem zoom/corte.
+   O fundo escuro só preenche o espaço que sobra na proporção da imagem*/
+.service-page .service-cards .card {
+    overflow:hidden;
+}
+.service-page .service-cards .card > img {
+    display:block!important;
+    width:100%!important;
+    height:190px!important;
+    min-height:0!important;
+    max-height:none!important;
+    padding:8px!important;
+    margin:0!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    background:#17110e!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+}
+/*Galeria: imagem inteira e proporção natural, inclusive fotos em montagem */
+.gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+    gap:14px;
+}
+.gallery-grid .gallery-photo {
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    padding:0!important;
+    margin:0!important;
+    overflow:visible!important;
+    border:0!important;
+    background:transparent!important;
+    cursor:default;
+}
+.gallery-grid .gallery-photo img {
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    transform:none!important;
+    background:transparent!important;
+}
+.gallery-grid .gallery-photo:hover img {
+    transform:none!important
+}
+@media(max-width:760px) {
+    .hero {
+        grid-template-columns:1fr!important;
+        min-height:0!important;
+    }
+    .hero-image {
+        min-height:210px;
+        height:210px;
+    }
+    .hero-image img {
+        min-height:210px;
+        height:210px;
+        object-fit:cover;
+    }
+    .service-page .service-cards .card > img {
+        height:190px!important;
+        object-fit:contain!important;
+    }
+    .gallery-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:9px;
+    }
+}
+/*GALERIA: miniaturas alinhadas e sem cortar as fotos */
+.gallery-grid {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:14px!important;
+}
+.gallery-grid .gallery-photo {
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:4 / 3!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    overflow:hidden!important;
+    padding:0!important;
+    margin:0!important;
+    background:#211815!important;
+    border:0!important;
+    border-radius:5px!important;
+}
+.gallery-grid .gallery-photo img {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    transform:none!important;
+    background:#211815!important;
+}
+.gallery-grid .gallery-photo:hover img {
+    transform:none!important;
+}
+@media(max-width:760px) {
+    .gallery-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        gap:9px!important;
+    }
+    .gallery-grid .gallery-photo {
+        aspect-ratio:4 / 3!important;
+    }
+}
+/* Galeria: ampliar fotografias em tela cheia */
+.gallery-grid .gallery-photo {
+    position:relative;
+    cursor:zoom-in;
+    text-decoration:none
+}
+.gallery-zoom {
+    position:absolute;
+    right:9px;
+    bottom:8px;
+    display:grid;
+    place-items:center;
+    width:29px;
+    height:29px;
+    border-radius:50%;
+    background:#211815d9;
+    color:#f4f0e7;
+    font-size:22px;
+    line-height:1
+}
+.gallery-lightbox {
+    display:none
+}
+.gallery-lightbox:target {
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    padding:54px 24px 24px;
+    background:rgba(10,8,7,.96)
+}
+.gallery-lightbox>img {
+    position:relative;
+    z-index:1;
+    display:block;
+    max-width:min(94vw,1400px);
+    max-height:calc(100vh - 115px);
+    width:auto;
+    height:auto;
+    object-fit:contain
+}
+.gallery-lightbox>p {
+    position:relative;
+    z-index:1;
+    margin:0;
+    color:#f4f0e7;
+    font:600 16px "DM Sans",sans-serif
+}
+.lightbox-close {
+    position:absolute;
+    z-index:3;
+    top:14px;
+    right:22px;
+    color:#fff;
+    text-decoration:none;
+    font:400 42px/1 Arial,sans-serif
+}
+.lightbox-backdrop {
+    position:absolute;
+    inset:0;
+    z-index:0
+}
+@media(max-width:600px) {
+    .gallery-lightbox:target {
+        padding:54px 12px 18px
+    }
+    .gallery-lightbox>img {
+        max-width:96vw;
+        max-height:calc(100vh - 105px)
+    }
+}
+/*lightbox da galeria em tela cheia. */
+.gallery-lightbox {
+    display: none !important;
+}
+.gallery-lightbox:target {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    z-index: 2147483647 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    padding: 54px 24px 24px !important;
+    margin: 0 !important;
+    background: rgba(10, 8, 7, .97) !important;
+}
+.gallery-lightbox:target > img {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 94vw !important;
+    max-height: calc(100vh - 115px) !important;
+    object-fit: contain !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+.gallery-lightbox:target > p {
+    position: relative !important;
+    z-index: 2 !important;
+    color: #f4f0e7 !important;
+}
+.gallery-lightbox:target .lightbox-close {
+    position: absolute !important;
+    z-index: 4 !important;
+    top: 14px !important;
+    right: 22px !important;
+    color: #fff !important;
+    font-size: 42px !important;
+    text-decoration: none !important;
+}
+.gallery-lightbox:target .lightbox-backdrop {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+}
+@media (max-width: 600px) {
+    .gallery-lightbox:target {
+        padding: 54px 12px 18px !important;
+    }
+    .gallery-lightbox:target > img {
+        max-width: 96vw !important;
+        max-height: calc(100vh - 105px) !important;
+    }
+}

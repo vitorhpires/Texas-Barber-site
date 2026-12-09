@@ -1,0 +1,217 @@
+<!-- Feito por Carlos e Guilherme -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="Texas Barber &mdash; barbearia, estilo e personalidade." name="description"/>
+  <title>
+   Contato | Texas Barber
+  </title>
+  <!-- Faz a conexão com o Google Fonts para carregar as fontes -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <!-- Importa as fontes Barlow Condensed e DM Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <!-- Conecta o arquivo CSS responsável pela estilização da página -->
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="topbar">
+   <a aria-label="Texas Barber, p&aacute;gina inicial" class="brand" href="index.html">
+    <span class="brand-mark">
+    <!-- Letras que representam a marca -->
+     TB
+    </span>
+    <span class="brand-word">
+     <b>
+      TEXAS
+     </b>
+     <small>
+      BARBER SHOP / EST. 2018
+     </small>
+    </span>
+   </a>
+   <!-- Menu de navegação entre as páginas do site -->
+   <nav class="nav" id="main-nav">
+    <a href="index.html">
+     IN&Iacute;CIO
+    </a>
+    <a href="servicos.html">
+     SERVI&Ccedil;OS
+    </a>
+    <a href="sobre.html">
+     SOBRE
+    </a>
+    <a class="active" href="contato.html">
+     CONTATO
+    </a>
+    <!-- Botão que direciona o visitante para a área de agendamento -->
+    <a class="nav-cta" href="contato.html">
+     AGENDAR
+     <span>
+      &nearrow;
+     </span>
+    </a>
+   </nav>
+  </header>
+  <main id="top">
+   <section class="contact-hero wrap">
+    <p class="eyebrow">
+     ESTAMOS AQUI PARA VOC&Ecirc;
+    </p>
+    <h1>
+    <!-- Título principal apresentado ao visitante -->
+     SEU PR&Oacute;XIMO CORTE
+     <br/>
+     COME&Ccedil;A AQUI.
+    </h1>
+    <p>
+     Chame a nossa equipe e encontre o melhor hor&aacute;rio para voc&ecirc;.
+    </p>
+   </section>
+   <section class="social-stack wrap">
+    <article class="social-card">
+     <div class="social-icon whatsapp">
+      <span>
+       ◉
+      </span>
+     </div>
+     <div class="social-copy">
+      <p class="eyebrow">
+       FALE COM A TEXAS BARBER!
+      </p>
+      <h2>
+       WHATSAPP
+      </h2>
+      <p>
+        <!-- Texto explicativo sobre o atendimento e contato pelo WhatsApp -->
+       Tem alguma d&uacute;vida sobre nossos servi&ccedil;os? Precisa de um hor&aacute;rio? Entre em contato com nossa equipe pelo WhatsApp e vamos te ajudar a encontrar o melhor momento para seu atendimento.
+      </p>
+      <a class="button gold" href="https://wa.me/5511999999999" rel="noopener" target="_blank">
+       CHAMAR NO WHATSAPP &nearrow;
+      </a>
+     </div>
+    </article>
+    <article class="social-card">
+     <div class="social-icon instagram">
+      <span>
+       ◎
+      </span>
+     </div>
+     <div class="social-copy">
+      <p class="eyebrow">
+       ACOMPANHE NOSSO TRABALHO
+      </p>
+      <h2>
+       INSTAGRAM
+      </h2>
+      <p>
+       Siga a Texas Barber para acompanhar nossos cortes, novidades e refer&ecirc;ncias de estilo. Inspire-se e encontre seu pr&oacute;ximo visual.
+      </p>
+      <a class="button gold" href="https://instagram.com/" rel="noopener" target="_blank">
+       SEGUIR NO INSTAGRAM &nearrow;
+      </a>
+     </div>
+    </article>
+   </section>
+   <section class="contact-form-wrap wrap">
+    <div class="contact-form-intro">
+     <p class="eyebrow">
+      VAMOS CONVERSAR?
+     </p>
+     <h2>
+      FALE COM A
+      <br/>
+      TEXAS BARBER.
+     </h2>
+     <p>
+      Preencha os campos e conte um pouco sobre o que voc&ecirc; procura. Nossa equipe poder&aacute; continuar o atendimento pelo WhatsApp.
+     </p>
+     <div class="contact-or">
+      OU
+     </div>
+     <div class="mini-social">
+      <a aria-label="WhatsApp" href="https://wa.me/5511999999999">
+       ◉
+      </a>
+      <a aria-label="Instagram" href="https://instagram.com/">
+       ◎
+      </a>
+     </div>
+    </div>
+    <!-- Cria o formulário de contato e define o envio das informações para o e-mail da barbearia -->
+    <form action="mailto:contato@texasbarber.com" class="contact-form" enctype="text/plain" method="post">
+     <label for="nome">
+      Nome completo
+     </label>
+     <!-- Campo de texto para o visitante informar seu nome completo, com preenchimento automático e obrigatório -->
+     <input autocomplete="name" id="nome" name="nome" placeholder="Digite seu nome completo" required="" type="text"/>
+     <label for="email">
+      E-mail
+     </label>
+     <input autocomplete="email" id="email" name="email" placeholder="exemplo@email.com" required="" type="email"/>
+     <label for="servico">
+      Servi&ccedil;o Desejado
+     </label>
+     <!-- Lista suspensa que permite ao visitante selecionar o serviço desejado -->
+     <select id="servico" name="servico" required="">
+      <option value="">
+       Selecione um servi&ccedil;o
+      </option>
+      <option>
+       Corte masculino
+      </option>
+      <option>
+       P&eacute;zinho e acabamento
+      </option>
+      <option>
+       Barba &amp; contorno
+      </option>
+      <option>
+       Design de sobrancelha
+      </option>
+      <option>
+       Combo Texas
+      </option>
+      <option>
+       Hidrata&ccedil;&atilde;o capilar
+      </option>
+     </select>
+     <label for="mensagem">
+      Mensagem
+     </label>
+     <!-- Campo de texto para o visitante escrever uma mensagem, com quatro linhas visíveis inicialmente -->''
+     <textarea id="mensagem" name="mensagem" placeholder="Digite sua mensagem..." rows="4"></textarea>
+     <button class="button gold" type="submit">
+      ENVIAR PELO WHATSAPP &nearrow;
+     </button>
+     <p class="form-note">
+      Ao enviar, uma mensagem ser&aacute; preparada para voc&ecirc; continuar a conversa pelo WhatsApp.
+     </p>
+    </form>
+   </section>
+  </main>
+  <footer class="footer wrap">
+   <a class="brand" href="index.html">
+    <span class="brand-mark">
+     TB
+    </span>
+    <span class="brand-word">
+     <b>
+      TEXAS
+     </b>
+     <small>
+      BARBER SHOP / EST. 2018
+     </small>
+    </span>
+   </a>
+   <p>
+    &copy; 2026 TEXAS BARBER
+   </p>
+   <p class="footer-contact">
+    RUA DO ESTILO, 125&nbsp; &bull; &nbsp;(11) 99999-9999&nbsp; &bull; &nbsp;@TEXASBARBER
+   </p>
+  </footer>
+ </body>
+</html>
